@@ -131,9 +131,56 @@
       transform-origin: left center;
       transform: scaleX(0);
       background: linear-gradient(90deg, #00E5FF 0%, #6366F1 68%, #F5F7FA 100%);
-      box-shadow: 0 0 10px rgba(var(--dyn-r), var(--dyn-g), var(--dyn-b), 0.55);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.48);
+      will-change: transform;
       pointer-events: none;
       z-index: 101;
+    }
+
+    /* Minimal Animated Equalizer Pulse for Sound Toggle (GPU scaleY only) */
+    .sound-eq {
+      display: none;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+      width: 11px;
+    }
+
+    #sound-toggle[aria-pressed="true"] .sound-eq {
+      display: inline-flex;
+    }
+
+    #sound-toggle[aria-pressed="true"] {
+      color: var(--accent-cyan);
+      border-color: rgba(0, 229, 255, 0.42);
+      background: rgba(0, 229, 255, 0.06);
+    }
+
+    .sound-eq span {
+      display: block;
+      width: 2px;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent-cyan);
+      transform-origin: bottom center;
+      transform: scaleY(0.32);
+    }
+
+    #sound-toggle[aria-pressed="true"] .sound-eq span:nth-child(1) {
+      animation: eqPulse 0.88s var(--ease-out-expo) infinite alternate;
+    }
+
+    #sound-toggle[aria-pressed="true"] .sound-eq span:nth-child(2) {
+      animation: eqPulse 0.68s var(--ease-out-expo) -0.25s infinite alternate;
+    }
+
+    #sound-toggle[aria-pressed="true"] .sound-eq span:nth-child(3) {
+      animation: eqPulse 0.96s var(--ease-out-expo) -0.5s infinite alternate;
+    }
+
+    @keyframes eqPulse {
+      0% { transform: scaleY(0.28); opacity: 0.65; }
+      100% { transform: scaleY(1); opacity: 1; }
     }
 
     .nav-link {
@@ -268,6 +315,7 @@
       pointer-events: none;
       z-index: 130;
       opacity: 0;
+      will-change: transform;
       transition: opacity 0.2s ease;
     }
 
@@ -346,18 +394,54 @@
       box-shadow: var(--edge-light), 0 20px 50px rgba(0, 0, 0, 0.46);
     }
 
-    /* Primary & Secondary Buttons */
+    /* Primary & Secondary Buttons with Fast Diagonal Liquid-Glass Sheen Sweep */
+    .btn-primary,
+    .btn-secondary {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .btn-primary::after,
+    .btn-secondary::after {
+      content: '';
+      position: absolute;
+      inset: -40% auto -40% -60%;
+      width: 52%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.36) 50%, transparent 100%);
+      transform: translate3d(-120%, 0, 0) skewX(-20deg);
+      transition: transform 0.62s var(--ease-out-expo), opacity 0.25s ease;
+    }
+
+    .btn-secondary::after {
+      background: linear-gradient(110deg, transparent 0%, rgba(0, 229, 255, 0.2) 50%, transparent 100%);
+    }
+
+    .btn-primary > *,
+    .btn-secondary > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary:hover::after,
+    .btn-secondary:hover::after {
+      opacity: 1;
+      transform: translate3d(420%, 0, 0) skewX(-20deg);
+    }
+
     .btn-primary {
       background: #F5F7FA;
       color: #050608;
       border: 1px solid rgba(255, 255, 255, 0.3);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
-      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.24s var(--ease-out-expo);
+      transition: background-color 0.22s var(--ease-out-expo), color 0.22s var(--ease-out-expo);
     }
 
     .btn-primary:hover {
       background: #00E5FF;
-      box-shadow: 0 12px 34px rgba(0, 229, 255, 0.28);
     }
 
     .btn-secondary {
@@ -365,13 +449,20 @@
       color: #F5F7FA;
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: var(--edge-light);
-      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.22s var(--ease-out-expo), color 0.22s var(--ease-out-expo), background-color 0.22s var(--ease-out-expo);
     }
 
     .btn-secondary:hover {
       border-color: rgba(0, 229, 255, 0.55);
       color: #00E5FF;
       background: rgba(12, 15, 22, 0.9);
+    }
+
+    @media (pointer: coarse), (hover: none) {
+      .btn-primary::after,
+      .btn-secondary::after {
+        display: none;
+      }
     }
 
     /* Hero Typography & Contrast Backing */
@@ -430,7 +521,11 @@
       --sx: 50%;
       --sy: 50%;
       --spot-op: 0;
-      transition: border-color 0.24s ease, box-shadow 0.32s var(--ease-out-expo);
+      transition: border-color 0.24s var(--ease-out-expo);
+    }
+
+    .spotlight-card.is-tilting {
+      will-change: transform;
     }
 
     /* Lerped Specular Hairline Border */
@@ -440,13 +535,13 @@
       inset: -1px;
       border-radius: 19px;
       padding: 1px;
-      background: radial-gradient(340px circle at var(--sx) var(--sy), rgba(var(--dyn-r), var(--dyn-g), var(--dyn-b), 0.72), rgba(99, 102, 241, 0.32) 40%, transparent 72%);
+      background: radial-gradient(340px circle at var(--sx) var(--sy), rgba(var(--dyn-r), var(--dyn-g), var(--dyn-b), 0.76), rgba(99, 102, 241, 0.34) 40%, transparent 72%);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       opacity: var(--spot-op);
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.24s var(--ease-out-expo);
     }
 
     /* Soft Interior Specular Catch */
@@ -455,14 +550,44 @@
       position: absolute;
       inset: 0;
       border-radius: 18px;
-      background: radial-gradient(400px circle at var(--sx) var(--sy), rgba(var(--dyn-r), var(--dyn-g), var(--dyn-b), 0.08), transparent 60%);
+      background: radial-gradient(400px circle at var(--sx) var(--sy), rgba(var(--dyn-r), var(--dyn-g), var(--dyn-b), 0.085), transparent 60%);
       opacity: var(--spot-op);
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.24s var(--ease-out-expo);
+    }
+
+    /* Diagonal Liquid-Glass Sheen Layer inside Cards */
+    .card-sheen-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .card-sheen-layer::before {
+      content: '';
+      position: absolute;
+      inset: -30% auto -30% -55%;
+      width: 44%;
+      opacity: 0;
+      background: linear-gradient(108deg, transparent 0%, rgba(255, 255, 255, 0.085) 48%, rgba(0, 229, 255, 0.06) 56%, transparent 100%);
+      transform: translate3d(-110%, 0, 0) skewX(-18deg);
+      transition: transform 0.78s var(--ease-out-expo), opacity 0.28s ease;
+    }
+
+    .spotlight-card:hover .card-sheen-layer::before {
+      opacity: 1;
+      transform: translate3d(440%, 0, 0) skewX(-18deg);
     }
 
     .spotlight-card:hover {
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 28px 66px rgba(0, 0, 0, 0.62);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    @media (pointer: coarse), (hover: none) {
+      .card-sheen-layer { display: none; }
     }
 
     .depth-sm { transform: translateZ(14px); }
@@ -659,6 +784,10 @@
         animation: none;
         background: rgba(255, 255, 255, 0.14);
       }
+      .sound-eq span {
+        animation: none !important;
+        transform: scaleY(0.6) !important;
+      }
     }
   </style>
 </head>
@@ -714,6 +843,7 @@
       <div class="flex items-center gap-2.5 shrink-0">
         <button id="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle UI Sound" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-inkMuted border border-white/10 bg-white/[0.03] hover:border-accentCyan/50 hover:text-inkPrimary transition-colors whitespace-nowrap shrink-0">
           <i id="sound-icon" data-lucide="volume-x" class="w-3.5 h-3.5"></i>
+          <span class="sound-eq" aria-hidden="true"><span></span><span></span><span></span></span>
           <span id="sound-label" class="hidden sm:inline">Sound Off</span>
         </button>
         <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] text-inkPrimary">
@@ -840,6 +970,7 @@
       <div class="reveal-mask mt-14 grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="tilt-stage">
           <div class="spotlight-card h-full p-6" data-spotlight>
+            <div class="card-sheen-layer" aria-hidden="true"></div>
             <p class="font-mono text-xs text-accentCyan tabular-nums mb-2.5">01</p>
             <h3 class="font-display font-semibold text-lg text-inkPrimary mb-2">Precision Hierarchy</h3>
             <p class="text-sm leading-relaxed text-inkMuted">Disciplined spacing, sharp contrast, and clear visual rhythm so complex tools stay effortless to scan.</p>
@@ -847,6 +978,7 @@
         </div>
         <div class="tilt-stage">
           <div class="spotlight-card h-full p-6" data-spotlight>
+            <div class="card-sheen-layer" aria-hidden="true"></div>
             <p class="font-mono text-xs text-accentCyan tabular-nums mb-2.5">02</p>
             <h3 class="font-display font-semibold text-lg text-inkPrimary mb-2">Spatial Engineering</h3>
             <p class="text-sm leading-relaxed text-inkMuted">Subtle WebGL depth and damped scroll physics designed to elevate content rather than compete with it.</p>
@@ -854,6 +986,7 @@
         </div>
         <div class="tilt-stage">
           <div class="spotlight-card h-full p-6" data-spotlight>
+            <div class="card-sheen-layer" aria-hidden="true"></div>
             <p class="font-mono text-xs text-accentCyan tabular-nums mb-2.5">03</p>
             <h3 class="font-display font-semibold text-lg text-inkPrimary mb-2">60fps Discipline</h3>
             <p class="text-sm leading-relaxed text-inkMuted">GPU-composited transitions, adaptive rendering density, and zero unnecessary runtime bloat.</p>
@@ -1134,44 +1267,120 @@
         }
       }
 
-      /* ---------- Optional Subtle UI Sound Toggle (OFF by default) ---------- */
+      /* ---------- Built-In Tactile UI Sound Engine (Web Audio API, OFF by default) ---------- */
       const SoundEngine = {
         enabled: false,
         ctx: null,
+        masterGain: null,
+        unlocked: false,
+        lastHoverAt: 0,
+        lastSectionAt: 0,
+        maxGain: 0.08,
         ensureCtx() {
           if (!this.ctx) {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (!AudioCtx) return null;
             this.ctx = new AudioCtx();
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = 1;
+            this.masterGain.connect(this.ctx.destination);
           }
-          if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
           return this.ctx;
         },
-        tone(f0, f1, dur, gainPeak, type = 'sine') {
-          if (!this.enabled) return;
+        unlock() {
+          if (this.unlocked) return;
+          this.unlocked = true;
           const ctx = this.ensureCtx();
           if (!ctx) return;
-          const now = ctx.currentTime;
+          try {
+            // Silent 1-sample buffer unlock for strict mobile autoplay rules
+            const buf = ctx.createBuffer(1, 1, 22050);
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            src.connect(ctx.destination);
+            src.start(0);
+          } catch {
+            // Ignore autoplay lock errors silently
+          }
+        },
+        clampGain(v) {
+          return Math.min(Math.max(v, 0.0001), this.maxGain);
+        },
+        tone(f0, f1, dur, gainPeak, type = 'sine', delay = 0, filterFreq = 0) {
+          if (!this.enabled) return;
+          const ctx = this.ensureCtx();
+          if (!ctx || !this.masterGain) return;
+          const now = ctx.currentTime + delay;
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = type;
           osc.frequency.setValueAtTime(f0, now);
-          osc.frequency.exponentialRampToValueAtTime(Math.max(f1, 40), now + dur);
+          osc.frequency.exponentialRampToValueAtTime(Math.max(f1, 45), now + dur);
+
+          const peak = this.clampGain(gainPeak);
           gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(peak, now + Math.min(0.008, dur * 0.25));
           gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
+
+          if (filterFreq > 0) {
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(filterFreq, now);
+            filter.Q.setValueAtTime(1.1, now);
+            osc.connect(filter);
+            filter.connect(gain);
+          } else {
+            osc.connect(gain);
+          }
+          gain.connect(this.masterGain);
           osc.start(now);
           osc.stop(now + dur + 0.02);
         },
-        hover() { this.tone(640, 820, 0.045, 0.016, 'sine'); },
-        click() { this.tone(480, 240, 0.075, 0.028, 'triangle'); },
+        // Soft low-volume crystalline tick on desktop hover
+        hover() {
+          if (!this.enabled || isCoarsePointer || prefersReducedMotion) return;
+          const nowMs = performance.now();
+          if (nowMs - this.lastHoverAt < 75) return;
+          this.lastHoverAt = nowMs;
+          this.tone(2400, 3150, 0.026, 0.016, 'sine', 0, 4200);
+        },
+        // Crisp tactile micro-click for CTAs, pills, nav & menu toggles
+        click() {
+          if (!this.enabled) return;
+          this.tone(540, 210, 0.052, 0.042, 'triangle', 0, 1800);
+          this.tone(1480, 920, 0.022, 0.016, 'sine', 0, 3200);
+        },
+        // Subtle airy glass chime when opening menu, switching filters, or toggling Tally
+        chime() {
+          if (!this.enabled) return;
+          this.tone(784, 880, 0.22, 0.028, 'sine', 0, 3200);
+          this.tone(1318.5, 1396.9, 0.26, 0.018, 'sine', 0.045, 3600);
+        },
+        // Ultra-quiet warm pulse on major scroll section transitions (throttled)
+        sectionPulse() {
+          if (!this.enabled || !preloaderFinished || prefersReducedMotion) return;
+          const nowMs = performance.now();
+          if (nowMs - this.lastSectionAt < 1300) return;
+          this.lastSectionAt = nowMs;
+          this.tone(196, 224, 0.19, 0.015, 'sine', 0, 680);
+        },
+        // Gentle confirmation chord when turning UI sound ON
         confirm() {
-          this.tone(440, 660, 0.065, 0.026, 'sine');
-          setTimeout(() => this.tone(660, 880, 0.08, 0.022, 'sine'), 65);
+          this.chime();
         }
       };
+
+      // Unlock AudioContext cleanly on the user's first tap or keypress (stays muted until toggled ON)
+      const unlockOnce = () => {
+        SoundEngine.unlock();
+        window.removeEventListener('pointerdown', unlockOnce);
+        window.removeEventListener('keydown', unlockOnce);
+      };
+      window.addEventListener('pointerdown', unlockOnce, { passive: true, once: true });
+      window.addEventListener('keydown', unlockOnce, { passive: true, once: true });
 
       /* ---------- Custom Dark-Glass Project Preview Visuals ---------- */
       function buildVisualMarkup(project) {
@@ -1299,7 +1508,7 @@
         track.innerHTML = unit + unit + unit + unit;
       }
 
-      /* ---------- Register Cards & Ethos Panels for Smooth Lerped Spotlight ---------- */
+      /* ---------- Register Cards & Ethos Panels for Spring-Damped Lerped Spotlight ---------- */
       function registerSpotlightCards() {
         spotlightStates = [];
         if (isCoarsePointer || prefersReducedMotion) return;
@@ -1308,13 +1517,16 @@
           const state = {
             el,
             active: false,
+            settled: true,
             tx: 0, ty: 0, cx: 0, cy: 0,
             trx: 0, try_: 0, crx: 0, cry: 0,
-            maxTilt: el.classList.contains('flagship-card') ? 4.5 : 7.5
+            maxTilt: el.classList.contains('flagship-card') ? 4.2 : 6.8
           };
 
           el.addEventListener('pointerenter', () => {
             state.active = true;
+            state.settled = false;
+            el.classList.add('is-tilting');
             el.style.setProperty('--spot-op', '1');
             SoundEngine.hover();
           });
@@ -1326,6 +1538,7 @@
             state.ty = py;
             state.trx = ((py / rect.height) - 0.5) * -state.maxTilt * 2;
             state.try_ = ((px / rect.width) - 0.5) * state.maxTilt * 2;
+            state.settled = false;
           });
           el.addEventListener('pointerleave', () => {
             state.active = false;
@@ -1344,15 +1557,25 @@
           if (!document.hidden) {
             for (let i = 0; i < spotlightStates.length; i++) {
               const s = spotlightStates[i];
-              s.cx += (s.tx - s.cx) * 0.14;
-              s.cy += (s.ty - s.cy) * 0.14;
-              s.crx += (s.trx - s.crx) * 0.12;
-              s.cry += (s.try_ - s.cry) * 0.12;
+              if (s.settled && !s.active) continue;
 
-              if (s.active || Math.abs(s.crx) > 0.02 || Math.abs(s.cry) > 0.02) {
-                s.el.style.setProperty('--sx', `${s.cx.toFixed(1)}px`);
-                s.el.style.setProperty('--sy', `${s.cy.toFixed(1)}px`);
-                const lift = s.active ? -3 : 0;
+              s.cx += (s.tx - s.cx) * 0.16;
+              s.cy += (s.ty - s.cy) * 0.16;
+              s.crx += (s.trx - s.crx) * 0.11;
+              s.cry += (s.try_ - s.cry) * 0.11;
+
+              s.el.style.setProperty('--sx', `${s.cx.toFixed(1)}px`);
+              s.el.style.setProperty('--sy', `${s.cy.toFixed(1)}px`);
+
+              const lift = s.active ? -3 : 0;
+              const done = !s.active && Math.abs(s.crx) < 0.025 && Math.abs(s.cry) < 0.025;
+              if (done) {
+                s.crx = 0;
+                s.cry = 0;
+                s.settled = true;
+                s.el.style.transform = '';
+                s.el.classList.remove('is-tilting');
+              } else {
                 s.el.style.transform = `translate3d(0, ${lift}px, 0) rotateX(${s.crx.toFixed(2)}deg) rotateY(${s.cry.toFixed(2)}deg)`;
               }
             }
@@ -1443,6 +1666,11 @@
               </div>
             </div>
           `;
+
+          const sheenLayer = document.createElement('div');
+          sheenLayer.className = 'card-sheen-layer';
+          sheenLayer.setAttribute('aria-hidden', 'true');
+          card.appendChild(sheenLayer);
 
           if (isFlagship) {
             card.appendChild(body);
@@ -1625,6 +1853,7 @@
 
         toggleBtn.addEventListener('click', () => {
           SoundEngine.click();
+          SoundEngine.chime();
           tallyOpen = !tallyOpen;
           region.classList.toggle('is-open', tallyOpen);
           region.setAttribute('aria-hidden', String(!tallyOpen));
@@ -1691,8 +1920,16 @@
         });
         window.addEventListener('pointerup', () => { dragging = false; });
 
+        let isOrbitVisible = true;
+        if ('IntersectionObserver' in window) {
+          const orbitObs = new IntersectionObserver((entries) => {
+            isOrbitVisible = entries[0]?.isIntersecting ?? true;
+          }, { rootMargin: '120px 0px' });
+          orbitObs.observe(stage);
+        }
+
         function stepOrbit() {
-          if (!document.hidden) {
+          if (!document.hidden && isOrbitVisible) {
             if (!prefersReducedMotion) {
               rotY += velY;
               rotX += velX;
@@ -1724,24 +1961,60 @@
         requestAnimationFrame(stepOrbit);
       }
 
-      /* ---------- Refined Dual-Layer Cursor & Magnetic CTAs ---------- */
+      /* ---------- Refined Dual-Layer Cursor & Spring-Damped Magnetic CTAs ---------- */
+      let magneticStates = [];
+      let magneticLoopRunning = false;
+
+      function startMagneticLoop() {
+        if (magneticLoopRunning || isCoarsePointer || prefersReducedMotion) return;
+        magneticLoopRunning = true;
+        function tickMag() {
+          if (!document.hidden) {
+            for (let i = 0; i < magneticStates.length; i++) {
+              const m = magneticStates[i];
+              if (m.settled && !m.active) continue;
+              m.cx += (m.tx - m.cx) * 0.16;
+              m.cy += (m.ty - m.cy) * 0.16;
+              const done = !m.active && Math.abs(m.cx) < 0.08 && Math.abs(m.cy) < 0.08;
+              if (done) {
+                m.cx = 0; m.cy = 0; m.settled = true;
+                m.el.style.transform = '';
+                m.el.style.willChange = '';
+              } else {
+                m.el.style.transform = `translate3d(${m.cx.toFixed(2)}px, ${m.cy.toFixed(2)}px, 0)`;
+              }
+            }
+          }
+          requestAnimationFrame(tickMag);
+        }
+        requestAnimationFrame(tickMag);
+      }
+
       function bindMagneticButtons() {
         if (isCoarsePointer || prefersReducedMotion) return;
         document.querySelectorAll('[data-magnetic]').forEach((el) => {
           if (el.dataset.magBound) return;
           el.dataset.magBound = '1';
+          const state = { el, active: false, settled: true, tx: 0, ty: 0, cx: 0, cy: 0 };
+          magneticStates.push(state);
+          el.addEventListener('pointerenter', () => {
+            state.active = true;
+            state.settled = false;
+            el.style.willChange = 'transform';
+          });
           el.addEventListener('pointermove', (e) => {
             const rect = el.getBoundingClientRect();
-            const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.2;
-            const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.2;
-            el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+            state.tx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
+            state.ty = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+            state.settled = false;
           });
           el.addEventListener('pointerleave', () => {
-            el.style.transition = 'transform 0.4s cubic-bezier(0.16,1,0.3,1)';
-            el.style.transform = 'translate3d(0,0,0)';
-            setTimeout(() => { el.style.transition = ''; }, 400);
+            state.active = false;
+            state.tx = 0;
+            state.ty = 0;
           });
         });
+        startMagneticLoop();
       }
 
       function initCursor() {
@@ -1781,9 +2054,16 @@
         const shell = document.getElementById('marquee-shell');
         if (!track || !shell) return;
 
-        let offset = 0, currentSkew = 0;
+        let offset = 0, currentSkew = 0, isMarqueeVisible = true;
+        if ('IntersectionObserver' in window) {
+          const mObs = new IntersectionObserver((entries) => {
+            isMarqueeVisible = entries[0]?.isIntersecting ?? true;
+          }, { rootMargin: '120px 0px' });
+          mObs.observe(shell);
+        }
+
         function step() {
-          if (!document.hidden && !prefersReducedMotion) {
+          if (!document.hidden && isMarqueeVisible && !prefersReducedMotion) {
             const boost = Math.min(Math.abs(scrollVelocity) * 0.12, 8);
             const direction = scrollVelocity < -0.5 ? -1 : 1;
             offset += (0.62 + boost) * direction;
@@ -1793,9 +2073,9 @@
               if (offset >= halfWidth) offset -= halfWidth;
               if (offset < 0) offset += halfWidth;
             }
-            const targetSkew = Math.max(-5, Math.min(5, scrollVelocity * -0.14));
+            const targetSkew = Math.max(-4.5, Math.min(4.5, scrollVelocity * -0.12));
             currentSkew += (targetSkew - currentSkew) * 0.1;
-            track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+            track.style.transform = `translate3d(${-offset.toFixed(2)}px, 0, 0)`;
             shell.style.transform = `skewX(${currentSkew.toFixed(2)}deg)`;
           }
           requestAnimationFrame(step);
@@ -1870,7 +2150,7 @@
         }
 
         if (window.Lenis && !prefersReducedMotion) {
-          lenisInstance = new window.Lenis({ autoRaf: false, lerp: 0.085, smoothWheel: true });
+          lenisInstance = new window.Lenis({ autoRaf: false, lerp: 0.095, wheelMultiplier: 0.95, smoothWheel: true });
           lenisInstance.on('scroll', (e) => {
             scrollProgress = e.progress || 0;
             scrollVelocity = e.velocity || 0;
@@ -1921,13 +2201,19 @@
           });
         });
 
-        // Active navbar link tracking
+        // Active navbar link tracking + optional quiet section pulse
         const navLinks = Array.from(document.querySelectorAll('.nav-link'));
         const sections = ['work', 'orbit', 'about', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
+        let lastSectionId = '';
         const obs = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
-            navLinks.forEach(lnk => lnk.classList.toggle('is-active', lnk.getAttribute('data-scroll-target') === entry.target.id));
+            const id = entry.target.id;
+            navLinks.forEach(lnk => lnk.classList.toggle('is-active', lnk.getAttribute('data-scroll-target') === id));
+            if (lastSectionId && lastSectionId !== id) {
+              SoundEngine.sectionPulse();
+            }
+            lastSectionId = id;
           });
         }, { rootMargin: '-34% 0px -50% 0px' });
         sections.forEach(sec => obs.observe(sec));
@@ -2001,8 +2287,9 @@
           });
           renderer.outputColorSpace = THREE.SRGBColorSpace;
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.08;
-          renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+          renderer.toneMappingExposure = 1.1;
+          const getMaxDpr = () => (window.innerWidth < 768 ? 1.2 : 1.5);
+          renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, getMaxDpr()));
           renderer.setSize(window.innerWidth, window.innerHeight);
           container.appendChild(renderer.domElement);
 
@@ -2032,59 +2319,62 @@
 
           const knotGeo = new THREE.TorusKnotGeometry(
             1.28, 0.3,
-            isMobileScreen ? 68 : 136,
-            isMobileScreen ? 12 : 22,
+            isMobileScreen ? 56 : 136,
+            isMobileScreen ? 10 : 22,
             2, 3
           );
           const knotMat = new THREE.MeshPhysicalMaterial({
             color: 0x0d111a,
             emissive: 0x001c24,
-            emissiveIntensity: 0.42,
-            roughness: 0.16,
-            metalness: 0.82,
-            clearcoat: 0.9,
-            clearcoatRoughness: 0.12,
-            transmission: isSoftwareGl ? 0 : 0.28,
+            emissiveIntensity: 0.44,
+            roughness: 0.14,
+            metalness: 0.85,
+            envMapIntensity: 1.45,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.08,
+            transmission: isSoftwareGl || isMobileScreen ? 0 : 0.28,
             thickness: 1.2,
-            ior: 1.52,
+            ior: 1.54,
             transparent: true,
-            opacity: isSoftwareGl ? 0.88 : 0.92
+            opacity: isSoftwareGl ? 0.88 : 0.93
           });
           sculpture.add(new THREE.Mesh(knotGeo, knotMat));
 
           const coreMat = new THREE.MeshStandardMaterial({
             color: 0x111521,
             emissive: 0x00E5FF,
-            emissiveIntensity: 0.24,
-            roughness: 0.26,
-            metalness: 0.94,
+            emissiveIntensity: 0.28,
+            roughness: 0.22,
+            metalness: 0.96,
+            envMapIntensity: 1.35,
             flatShading: true
           });
           const coreMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.62, 0), coreMat);
           sculpture.add(coreMesh);
 
           const collarMat = new THREE.MeshStandardMaterial({
-            color: 0xbac3d4,
-            roughness: 0.28,
-            metalness: 0.95
+            color: 0xc8d2e4,
+            roughness: 0.2,
+            metalness: 0.96,
+            envMapIntensity: 1.35
           });
-          const collarMesh = new THREE.Mesh(new THREE.TorusGeometry(2.02, 0.018, 12, isMobileScreen ? 56 : 96), collarMat);
+          const collarMesh = new THREE.Mesh(new THREE.TorusGeometry(2.02, 0.018, 10, isMobileScreen ? 44 : 96), collarMat);
           collarMesh.rotation.set(Math.PI * 0.35, 0.4, 0);
           sculpture.add(collarMesh);
 
           const icoBase = new THREE.IcosahedronGeometry(2.65, 1);
-          const cageMat = new THREE.LineBasicMaterial({ color: 0x00E5FF, transparent: true, opacity: 0.16 });
+          const cageMat = new THREE.LineBasicMaterial({ color: 0x00E5FF, transparent: true, opacity: 0.17 });
           const cageMesh = new THREE.LineSegments(new THREE.EdgesGeometry(icoBase), cageMat);
           sculpture.add(cageMesh);
           icoBase.dispose();
 
           const ringSpecs = [
-            { radius: 3.18, tube: 0.01, color: 0x00E5FF, rx: Math.PI * 0.44, ry: 0.2, opacity: 0.34 },
-            { radius: 3.68, tube: 0.008, color: 0x6366F1, rx: -Math.PI * 0.35, ry: -0.45, opacity: 0.28 }
+            { radius: 3.18, tube: 0.01, color: 0x00E5FF, rx: Math.PI * 0.44, ry: 0.2, opacity: 0.36 },
+            { radius: 3.68, tube: 0.008, color: 0x6366F1, rx: -Math.PI * 0.35, ry: -0.45, opacity: 0.3 }
           ];
           const rings = ringSpecs.map((spec) => {
             const m = new THREE.Mesh(
-              new THREE.TorusGeometry(spec.radius, spec.tube, 10, isMobileScreen ? 56 : 96),
+              new THREE.TorusGeometry(spec.radius, spec.tube, 8, isMobileScreen ? 44 : 96),
               new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: spec.opacity })
             );
             m.rotation.set(spec.rx, spec.ry, 0);
@@ -2142,14 +2432,16 @@
             return pts;
           }
 
-          const farStars = createStars(isMobileScreen ? 280 : 780, 10, 26, 0.1, 0.56);
-          const nearDust = createStars(isMobileScreen ? 110 : 280, 4.5, 9.5, 0.065, 0.34);
+          const farStars = createStars(isMobileScreen ? 190 : 780, 10, 26, 0.1, 0.56);
+          const nearDust = createStars(isMobileScreen ? 70 : 280, 4.5, 9.5, 0.065, 0.34);
 
           let targetPX = 0, targetPY = 0, smoothPX = 0, smoothPY = 0;
-          window.addEventListener('pointermove', (e) => {
-            targetPX = (e.clientX / window.innerWidth) * 2 - 1;
-            targetPY = (e.clientY / window.innerHeight) * 2 - 1;
-          }, { passive: true });
+          if (!isCoarsePointer && !prefersReducedMotion) {
+            window.addEventListener('pointermove', (e) => {
+              targetPX = (e.clientX / window.innerWidth) * 2 - 1;
+              targetPY = (e.clientY / window.innerHeight) * 2 - 1;
+            }, { passive: true });
+          }
 
           const stopA = new THREE.Color(0x00E5FF);
           const stopB = new THREE.Color(0x6366F1);
@@ -2158,7 +2450,28 @@
           let lastR = -1, lastG = -1, lastB = -1;
 
           const clock = new THREE.Clock();
-          let elapsed = 0, rafId = 0, isPaused = document.hidden;
+          let elapsed = 0, rafId = 0, isCanvasVisible = true, isPaused = document.hidden;
+
+          function updatePauseState() {
+            const shouldPause = document.hidden || !isCanvasVisible;
+            if (shouldPause && !isPaused) {
+              isPaused = true;
+              cancelAnimationFrame(rafId);
+              clearTimeout(rafId);
+            } else if (!shouldPause && isPaused) {
+              isPaused = false;
+              clock.getDelta();
+              renderFrame();
+            }
+          }
+
+          if ('IntersectionObserver' in window) {
+            const cObs = new IntersectionObserver((entries) => {
+              isCanvasVisible = entries[0]?.isIntersecting ?? true;
+              updatePauseState();
+            });
+            cObs.observe(container);
+          }
 
           function afterDraw(cb) {
             const gl = renderer.getContext();
@@ -2188,6 +2501,13 @@
             coreMat.emissive.copy(tmpC);
             rings[0].material.color.copy(tmpC);
 
+            // Gentle dual-light breathing glow (Electric Cyan + Indigo in subtle opposition)
+            if (!prefersReducedMotion) {
+              cyanRim.intensity = 32 + Math.sin(elapsed * 0.72) * 8;
+              indigoRim.intensity = 34 + Math.cos(elapsed * 0.61) * 8;
+              coreMat.emissiveIntensity = 0.28 + Math.sin(elapsed * 0.9) * 0.06;
+            }
+
             const r = Math.round(tmpC.r * 255);
             const gg = Math.round(tmpC.g * 255);
             const b = Math.round(tmpC.b * 255);
@@ -2199,20 +2519,21 @@
             }
 
             // Calm, refined scroll-linked camera drift
-            const baseZ = preloaderFinished ? (isMobileScreen ? 9.8 : 8.4) : cameraZoomIntro.z;
-            const targetZ = baseZ + Math.sin(scrollProgress * Math.PI) * 1.4;
-            const targetX = Math.sin(scrollProgress * Math.PI * 2) * 0.9 + smoothPX * 0.42;
-            const targetY = -Math.sin(scrollProgress * Math.PI) * 0.25 - smoothPY * 0.28;
+            const isNarrow = window.innerWidth < 768;
+            const baseZ = preloaderFinished ? (isNarrow ? 9.8 : 8.4) : cameraZoomIntro.z;
+            const targetZ = baseZ + Math.sin(scrollProgress * Math.PI) * 1.45;
+            const targetX = Math.sin(scrollProgress * Math.PI * 2) * 0.92 + smoothPX * 0.44;
+            const targetY = -Math.sin(scrollProgress * Math.PI) * 0.26 - smoothPY * 0.28;
 
-            camera.position.x = THREE.MathUtils.damp(camera.position.x, targetX, 3.4, dt);
-            camera.position.y = THREE.MathUtils.damp(camera.position.y, targetY, 3.4, dt);
-            camera.position.z = THREE.MathUtils.damp(camera.position.z, targetZ, 3.0, dt);
+            camera.position.x = THREE.MathUtils.damp(camera.position.x, targetX, 3.6, dt);
+            camera.position.y = THREE.MathUtils.damp(camera.position.y, targetY, 3.6, dt);
+            camera.position.z = THREE.MathUtils.damp(camera.position.z, targetZ, 3.2, dt);
             camera.lookAt(0, 0, -2.4);
 
-            const baseScale = isMobileScreen ? 0.68 : 0.94;
+            const baseScale = isNarrow ? 0.68 : 0.94;
             sculpture.scale.setScalar(THREE.MathUtils.damp(sculpture.scale.x, baseScale + Math.sin(scrollProgress * Math.PI) * 0.08, 3.2, dt));
-            sculpture.rotation.y = elapsed * 0.12 + scrollProgress * Math.PI * 1.5 + smoothPX * 0.22;
-            sculpture.rotation.x = Math.sin(elapsed * 0.18) * 0.1 + scrollProgress * 0.4 + smoothPY * 0.16;
+            sculpture.rotation.y = elapsed * 0.12 + scrollProgress * Math.PI * 1.55 + smoothPX * 0.22;
+            sculpture.rotation.x = Math.sin(elapsed * 0.18) * 0.1 + scrollProgress * 0.42 + smoothPY * 0.16;
 
             coreMesh.rotation.y = -elapsed * 0.48;
             collarMesh.rotation.z = -elapsed * 0.34;
@@ -2221,24 +2542,14 @@
             rings[1].rotation.z = -elapsed * 0.18;
 
             farStars.rotation.y = elapsed * 0.012 + scrollProgress * 0.26 + smoothPX * 0.05;
-            nearDust.rotation.y = elapsed * 0.028 + scrollProgress * 0.52 - smoothPX * 0.1;
+            nearDust.rotation.y = elapsed * 0.028 + scrollProgress * 0.54 - smoothPX * 0.1;
 
             renderer.render(scene, camera);
             if (isSoftwareGl) afterDraw(renderFrame);
             else rafId = requestAnimationFrame(renderFrame);
           }
 
-          document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-              isPaused = true;
-              cancelAnimationFrame(rafId);
-              clearTimeout(rafId);
-            } else {
-              isPaused = false;
-              clock.getDelta();
-              renderFrame();
-            }
-          });
+          document.addEventListener('visibilitychange', updatePauseState);
 
           window.addEventListener('resize', () => {
             const w = window.innerWidth;
@@ -2246,8 +2557,8 @@
             camera.aspect = w / h;
             camera.updateProjectionMatrix();
             renderer.setSize(w, h);
-            renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
-          });
+            renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, getMaxDpr()));
+          }, { passive: true });
 
           if (!isSoftwareGl) renderer.compile(scene, camera);
           renderFrame();
@@ -2316,13 +2627,18 @@
           const open = mobileMenu.classList.contains('hidden');
           mobileMenu.classList.toggle('hidden', !open);
           mobileBtn.setAttribute('aria-expanded', String(open));
+          SoundEngine.click();
+          if (open) SoundEngine.chime();
         });
 
         const filterBtns = document.querySelectorAll('.filter-btn');
         filterBtns.forEach((btn) => {
           btn.addEventListener('click', () => {
+            const nextFilter = btn.dataset.filter || 'All';
+            const changed = nextFilter !== activeFilter;
             SoundEngine.click();
-            activeFilter = btn.dataset.filter || 'All';
+            if (changed) SoundEngine.chime();
+            activeFilter = nextFilter;
             filterBtns.forEach((b) => {
               const active = b === btn;
               b.setAttribute('aria-selected', String(active));
@@ -2332,7 +2648,18 @@
           });
         });
 
-        document.getElementById('modal-close-btn')?.addEventListener('click', closeProjectModal);
+        // Subtle desktop hover ticks on primary CTAs, nav links, and pills
+        if (!isCoarsePointer && !prefersReducedMotion) {
+          document.addEventListener('pointerover', (e) => {
+            const hit = e.target.closest('.btn-primary, .btn-secondary, .nav-link, .filter-btn, #sound-toggle');
+            if (hit && !hit.contains(e.relatedTarget)) {
+              SoundEngine.hover();
+            }
+          }, { passive: true });
+        }
+
+        document.getElementById('tally-external-cta')?.addEventListener('click', () => SoundEngine.click());
+        document.getElementById('modal-close-btn')?.addEventListener('click', () => { SoundEngine.click(); closeProjectModal(); });
         document.getElementById('project-modal')?.addEventListener('click', (e) => {
           if (e.target === e.currentTarget) closeProjectModal();
         });
