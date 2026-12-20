@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gyandhan Kumar Chaurasiya — Digital Builder &amp; Creative Explorer</title>
-  <meta name="description" content="Gyandhan Kumar Chaurasiya — Digital Builder &amp; Creative Explorer. Interactive web applications, spatial visuals, and precision-engineered digital experiments." />
-  <meta property="og:title" content="Gyandhan Kumar Chaurasiya — Digital Builder &amp; Creative Explorer" />
-  <meta property="og:description" content="Interactive web applications, spatial visuals, and precision-engineered digital experiments." />
+  <title>Gyandhan Kumar Chaurasiya — Interactive 3D Portfolio</title>
+  <meta name="description" content="Gyandhan Kumar Chaurasiya — Interactive 3D Portfolio featuring spatial motion, precision UI engineering, and modern web applications." />
+  <meta property="og:title" content="Gyandhan Kumar Chaurasiya — Interactive 3D Portfolio" />
+  <meta property="og:description" content="Interactive 3D Portfolio by Gyandhan Kumar Chaurasiya — spatial motion, precision UI engineering, and modern web applications." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#050608" />
+  <meta name="theme-color" content="#05070d" />
 
   <!-- Fonts: Syne (Display) + Inter (UI) + JetBrains Mono (Indices & Technical Tags) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,8 +27,8 @@
       theme: {
         extend: {
           colors: {
-            obsidian: '#050608',
-            panel: '#0C0F16',
+            obsidian: '#05070d',
+            panel: '#0C101C',
             inkPrimary: '#F5F7FA',
             inkMuted: '#94A3B8',
             accentCyan: '#00E5FF',
@@ -74,8 +74,8 @@
     }
 
     :root {
-      --bg-base: #050608;
-      --bg-panel: #0C0F16;
+      --bg-base: #05070d;
+      --bg-panel: #0C101C;
       --ink-primary: #F5F7FA;
       --ink-muted: #94A3B8;
       --accent-cyan: #00E5FF;
@@ -84,7 +84,7 @@
       --dyn-g: 229;
       --dyn-b: 255;
       --hairline: rgba(255, 255, 255, 0.09);
-      --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.14);
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -222,9 +222,9 @@
       pointer-events: none;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 64% 52% at 50% 44%, rgba(0, 229, 255, 0.055), transparent 68%),
-        radial-gradient(ellipse 56% 48% at 72% 72%, rgba(99, 102, 241, 0.075), transparent 72%),
-        #050608;
+        radial-gradient(ellipse 68% 58% at 50% 46%, rgba(0, 229, 255, 0.08), transparent 68%),
+        radial-gradient(ellipse 60% 52% at 68% 68%, rgba(99, 102, 241, 0.1), transparent 72%),
+        #05070d;
     }
 
     #webgl-container canvas {
@@ -280,14 +280,29 @@
       100% { transform: translate3d(4%, 5%, 0) scale(1.08); }
     }
 
-    /* Measured Radial Scrim so foreground typography stays razor-sharp at every scroll position */
+    /* Measured Radial Scrim: keeps 3D centerpiece luminous while framing foreground text */
     .canvas-scrim {
       position: fixed;
       inset: 0;
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 66% 52% at 50% 48%, rgba(5, 6, 8, 0.46) 0%, rgba(5, 6, 8, 0.62) 52%, rgba(5, 6, 8, 0.9) 100%);
+        radial-gradient(ellipse 64% 54% at 50% 48%, rgba(5, 7, 13, 0.14) 0%, rgba(5, 7, 13, 0.42) 58%, rgba(5, 7, 13, 0.86) 100%);
+    }
+
+    /* Ultra-Fine Architectural Grid Overlay */
+    .arch-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.9) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.9) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
     }
 
     /* Ultra-Subtle Film Grain Overlay */
@@ -296,7 +311,7 @@
       inset: 0;
       z-index: 3;
       pointer-events: none;
-      opacity: 0.03;
+      opacity: 0.025;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
       background-size: 180px 180px;
     }
@@ -387,11 +402,13 @@
       background: linear-gradient(90deg, #00E5FF, #6366F1, #F5F7FA);
     }
 
-    /* Architectural Glass Surface */
+    /* Architectural Frosted Glass Surface */
     .glass-surface {
-      background: rgba(12, 15, 22, 0.78);
-      border: 1px solid var(--hairline);
-      box-shadow: var(--edge-light), 0 20px 50px rgba(0, 0, 0, 0.46);
+      background: rgba(12, 16, 28, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--edge-light), 0 20px 50px rgba(0, 0, 0, 0.44);
     }
 
     /* Primary & Secondary Buttons with Fast Diagonal Liquid-Glass Sheen Sweep */
@@ -465,13 +482,16 @@
       }
     }
 
-    /* Hero Typography & Contrast Backing */
+    /* Hero Typography — 3 intact lines on all mobile screens */
     .hero-title {
-      text-wrap: balance;
+      font-size: clamp(2rem, 8vw, 5.4rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      word-break: keep-all;
+      overflow-wrap: normal;
+      white-space: normal;
       perspective: 1100px;
-      letter-spacing: -0.032em;
-      line-height: 0.97;
-      text-shadow: 0 12px 42px rgba(0, 0, 0, 0.78);
+      text-shadow: 0 10px 38px rgba(5, 7, 13, 0.85), 0 2px 12px rgba(0, 0, 0, 0.65);
     }
 
     .hero-char {
@@ -479,7 +499,7 @@
       transform-style: preserve-3d;
     }
 
-    /* Subtle Hero Backplate Vignette for guaranteed legibility */
+    /* Subtle Hero Backplate Vignette for guaranteed legibility without hiding 3D glass */
     .hero-legibility-field {
       position: relative;
     }
@@ -487,10 +507,10 @@
     .hero-legibility-field::before {
       content: '';
       position: absolute;
-      inset: -18% -14%;
+      inset: -14% -12%;
       z-index: -1;
       pointer-events: none;
-      background: radial-gradient(ellipse 56% 52% at 50% 50%, rgba(5, 6, 8, 0.72) 0%, rgba(5, 6, 8, 0.34) 55%, transparent 100%);
+      background: radial-gradient(ellipse 52% 48% at 50% 50%, rgba(5, 7, 13, 0.48) 0%, rgba(5, 7, 13, 0.2) 55%, transparent 100%);
     }
 
     /* Marquee Ribbon */
@@ -514,10 +534,12 @@
     .spotlight-card {
       position: relative;
       transform-style: preserve-3d;
-      background: rgba(12, 15, 22, 0.82);
-      border: 1px solid var(--hairline);
+      background: rgba(12, 16, 28, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-radius: 18px;
-      box-shadow: var(--edge-light), 0 20px 52px rgba(0, 0, 0, 0.48);
+      box-shadow: var(--edge-light), 0 20px 52px rgba(0, 0, 0, 0.46);
       --sx: 50%;
       --sy: 50%;
       --spot-op: 0;
@@ -748,6 +770,108 @@
       transform: translate3d(0, 0, 0) scale(1);
     }
 
+    /* Slim Hero Availability Status Pill */
+    .status-pill {
+      background: rgba(12, 16, 28, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .status-dot {
+      position: relative;
+      display: inline-flex;
+      width: 7px;
+      height: 7px;
+    }
+
+    .status-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #00E5FF;
+      animation: statusPulse 2.2s ease-out infinite;
+    }
+
+    .status-dot::after {
+      content: '';
+      position: relative;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #00E5FF;
+    }
+
+    @keyframes statusPulse {
+      0% { transform: scale(1); opacity: 0.72; }
+      75% { transform: scale(2.4); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    /* Zippixy Slide-Over Case Study Drawer (GPU translate3d only) */
+    .drawer-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-out-expo), visibility 0.28s;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      transform: translate3d(100%, 0, 0);
+      transition: transform 0.38s var(--ease-out-expo);
+      background: rgba(8, 11, 20, 0.94);
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.08), -24px 0 72px rgba(0, 0, 0, 0.65);
+    }
+
+    .drawer-backdrop.is-open .drawer-panel {
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Command Palette Modal */
+    .cmd-shell {
+      background: rgba(10, 14, 24, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 32px 84px rgba(0, 0, 0, 0.72);
+      transform: translate3d(0, -10px, 0) scale(0.97);
+      transition: transform 0.26s var(--ease-out-expo);
+    }
+
+    .overlay-panel.is-open .cmd-shell {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .cmd-item.is-active {
+      background: rgba(0, 229, 255, 0.1);
+      color: #F5F7FA;
+      border-color: rgba(0, 229, 255, 0.32);
+    }
+
+    /* Tech Stack Tag Chip */
+    .stack-chip {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .stack-chip:hover {
+      border-color: rgba(0, 229, 255, 0.45);
+      color: #F5F7FA;
+    }
+
     :focus-visible {
       outline: 2px solid #00E5FF;
       outline-offset: 2px;
@@ -802,8 +926,9 @@
     <div class="aurora-orb aurora-orb-2"></div>
   </div>
 
-  <!-- Measured Scrim & Ultra-Subtle Film Grain -->
+  <!-- Measured Scrim, Architectural Grid & Ultra-Subtle Film Grain -->
   <div class="canvas-scrim" aria-hidden="true"></div>
+  <div class="arch-grid" aria-hidden="true"></div>
   <div class="film-grain" aria-hidden="true"></div>
 
   <!-- Refined Dual-Layer Cursor -->
@@ -832,21 +957,26 @@
       </a>
 
       <!-- Zone 2: Clean Typography Nav Links -->
-      <div class="hidden sm:flex items-center gap-8 text-[13px] font-medium">
+      <div class="hidden md:flex items-center gap-7 text-[13px] font-medium">
         <a href="#work" data-scroll-target="work" class="nav-link whitespace-nowrap shrink-0">Work</a>
+        <a href="#stack" data-scroll-target="stack" class="nav-link whitespace-nowrap shrink-0">Stack</a>
         <a href="#orbit" data-scroll-target="orbit" class="nav-link whitespace-nowrap shrink-0">Orbit</a>
         <a href="#about" data-scroll-target="about" class="nav-link whitespace-nowrap shrink-0">About</a>
         <a href="#contact" data-scroll-target="contact" class="nav-link whitespace-nowrap shrink-0">Contact</a>
       </div>
 
-      <!-- Zone 3: Sound Toggle (OFF by default) + Mobile Menu -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <button id="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle UI Sound" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono text-inkMuted border border-white/10 bg-white/[0.03] hover:border-accentCyan/50 hover:text-inkPrimary transition-colors whitespace-nowrap shrink-0">
-          <i id="sound-icon" data-lucide="volume-x" class="w-3.5 h-3.5"></i>
-          <span class="sound-eq" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span id="sound-label" class="hidden sm:inline">Sound Off</span>
+      <!-- Zone 3: Command Palette + Sound Toggle (ON by default) + Mobile Menu -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="cmd-trigger" type="button" aria-label="Open Command Palette" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono text-inkMuted border border-white/10 bg-white/[0.03] hover:border-accentCyan/50 hover:text-inkPrimary transition-colors whitespace-nowrap shrink-0">
+          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+          <span id="cmd-shortcut-label" class="hidden sm:inline">⌘K</span>
         </button>
-        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] text-inkPrimary">
+        <button id="sound-toggle" type="button" aria-pressed="true" aria-label="Toggle UI Sound" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-mono text-inkMuted border border-white/10 bg-white/[0.03] hover:border-accentCyan/50 hover:text-inkPrimary transition-colors whitespace-nowrap shrink-0">
+          <i id="sound-icon" data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+          <span class="sound-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="sound-label" class="hidden sm:inline">Sound On</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/10 bg-white/[0.03] text-inkPrimary">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
@@ -856,8 +986,9 @@
     <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- Mobile Dropdown -->
-    <div id="mobile-menu" class="sm:hidden hidden border-t border-white/10 bg-[#05070d]/95 px-5 py-3 flex flex-col gap-1">
+    <div id="mobile-menu" class="md:hidden hidden border-t border-white/10 bg-[#05070d]/95 px-5 py-3 flex flex-col gap-1">
       <a href="#work" data-scroll-target="work" class="px-3 py-2.5 rounded-lg text-sm font-medium text-inkMuted hover:text-inkPrimary hover:bg-white/5 transition-colors">Work</a>
+      <a href="#stack" data-scroll-target="stack" class="px-3 py-2.5 rounded-lg text-sm font-medium text-inkMuted hover:text-inkPrimary hover:bg-white/5 transition-colors">Stack</a>
       <a href="#orbit" data-scroll-target="orbit" class="px-3 py-2.5 rounded-lg text-sm font-medium text-inkMuted hover:text-inkPrimary hover:bg-white/5 transition-colors">Orbit</a>
       <a href="#about" data-scroll-target="about" class="px-3 py-2.5 rounded-lg text-sm font-medium text-inkMuted hover:text-inkPrimary hover:bg-white/5 transition-colors">About</a>
       <a href="#contact" data-scroll-target="contact" class="px-3 py-2.5 rounded-lg text-sm font-medium text-inkMuted hover:text-inkPrimary hover:bg-white/5 transition-colors">Contact</a>
@@ -870,12 +1001,19 @@
     <!-- HERO SECTION -->
     <section id="hero" class="relative min-h-[100svh] flex flex-col justify-center items-center text-center px-5 sm:px-8 pt-28 pb-16">
       <div class="hero-legibility-field max-w-5xl mx-auto flex flex-col items-center">
+        <div id="hero-status" class="status-pill inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full mb-5 opacity-0">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="font-mono text-[11px] tracking-[0.06em] text-inkPrimary/90 whitespace-nowrap">Open to Collaborations</span>
+        </div>
+
         <p id="hero-subtitle" class="font-mono text-xs sm:text-[13px] tracking-[0.22em] text-accentCyan uppercase mb-6 opacity-0">
           Digital Builder &amp; Creative Explorer
         </p>
 
-        <h1 id="hero-title" class="hero-title font-display font-extrabold text-[clamp(2.45rem,6.8vw,5.9rem)] text-inkPrimary tracking-tight">
-          Gyandhan Kumar Chaurasiya
+        <h1 id="hero-title" class="hero-title font-display font-extrabold text-inkPrimary">
+          <span class="block">Gyandhan</span>
+          <span class="block">Kumar</span>
+          <span class="block">Chaurasiya</span>
         </h1>
 
         <div id="hero-actions" class="mt-10 flex flex-wrap items-center justify-center gap-4 opacity-0">
@@ -927,11 +1065,75 @@
       </p>
     </section>
 
+    <!-- CLEAN TECH STACK BENTO GRID (NO FAKE PROGRESS BARS) -->
+    <section id="stack" class="relative px-5 sm:px-8 lg:px-10 py-24 sm:py-28 max-w-[1280px] mx-auto">
+      <div class="reveal-mask flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="font-mono text-xs tracking-[0.18em] text-accentCyan mb-3">02 · Tech Stack</p>
+          <h2 class="font-display font-bold text-[clamp(2rem,3.8vw,3.2rem)] leading-tight text-inkPrimary tracking-tight">
+            Core Toolkit
+          </h2>
+        </div>
+        <p class="text-sm text-inkMuted max-w-md leading-relaxed">
+          Focused tooling chosen for fast iteration, responsive interfaces, and clean deployment.
+        </p>
+      </div>
+
+      <div class="reveal-mask grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="tilt-stage">
+          <div class="spotlight-card h-full p-6 sm:p-7 flex flex-col" data-spotlight>
+            <div class="card-sheen-layer" aria-hidden="true"></div>
+            <p class="depth-sm font-mono text-[11px] tracking-[0.14em] uppercase text-accentCyan mb-2">01 · Visual Layer</p>
+            <h3 class="depth-md font-display font-semibold text-xl text-inkPrimary mb-2.5">Interface &amp; Motion</h3>
+            <p class="depth-sm text-sm text-inkMuted leading-relaxed mb-6">Fluid layouts, spatial scenes, and GPU-composited scroll choreography.</p>
+            <div class="depth-sm mt-auto flex flex-wrap gap-2">
+              <span class="stack-chip px-3 py-1.5 rounded-lg font-mono text-xs text-inkPrimary/90">HTML5</span>
+              <span class="stack-chip px-3 py-1.5 rounded-lg font-mono text-xs text-inkPrimary/90">Tailwind CSS</span>
+              <span class="stack-chip px-3 py-1.5 rounded-lg font-mono text-xs text-inkPrimary/90">Three.js</span>
+              <span class="stack-chip px-3 py-1.5 rounded-lg font-mono text-xs text-inkPrimary/90">GSAP</span>
+              <span class="stack-chip px-3 py-1.5 rounded-lg font-mono text-xs text-inkPrimary/90">Lenis</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-stage">
+          <div class="spotlight-card h-full p-6 sm:p-7 flex flex-col" data-spotlight>
+            <div class="card-sheen-layer" aria-hidden="true"></div>
+            <p class="depth-sm font-mono text-[11px] tracking-[0.14em] uppercase text-accentIndigo mb-2">02 · Systems</p>
+            <h3 class="depth-md font-display font-semibold text-xl text-inkPrimary mb-2.5">Logic &amp; Data</h3>
+            <p class="depth-sm text-sm text-inkMuted leading-relaxed mb-6">Interactive state, live mapping, structured logic, and real-time charts.</p>
+            <div class="depth-sm mt-auto flex flex-wrap gap-2">
+              <span class="stack-chip px-3 py-1.5 rounded-lg font-mono text-xs text-inkPrimary/90">JavaScript</span>
+              <span class="stack-chip px-3 py-1.5 rounded-lg font-mono text-xs text-inkPrimary/90">Java</span>
+              <span class="stack-chip px-3 py-1.5 rounded-lg font-mono text-xs text-inkPrimary/90">Supabase</span>
+              <span class="stack-chip px-3 py-1.5 rounded-lg font-mono text-xs text-inkPrimary/90">Leaflet.js</span>
+              <span class="stack-chip px-3 py-1.5 rounded-lg font-mono text-xs text-inkPrimary/90">Chart.js</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tilt-stage">
+          <div class="spotlight-card h-full p-6 sm:p-7 flex flex-col" data-spotlight>
+            <div class="card-sheen-layer" aria-hidden="true"></div>
+            <p class="depth-sm font-mono text-[11px] tracking-[0.14em] uppercase text-accentCyan mb-2">03 · Shipping</p>
+            <h3 class="depth-md font-display font-semibold text-xl text-inkPrimary mb-2.5">Workflow &amp; Deploy</h3>
+            <p class="depth-sm text-sm text-inkMuted leading-relaxed mb-6">Versioned shipping, zero-config hosting, and tactile browser audio synthesis.</p>
+            <div class="depth-sm mt-auto flex flex-wrap gap-2">
+              <span class="stack-chip px-3 py-1.5 rounded-lg font-mono text-xs text-inkPrimary/90">Git</span>
+              <span class="stack-chip px-3 py-1.5 rounded-lg font-mono text-xs text-inkPrimary/90">GitHub</span>
+              <span class="stack-chip px-3 py-1.5 rounded-lg font-mono text-xs text-inkPrimary/90">Vercel</span>
+              <span class="stack-chip px-3 py-1.5 rounded-lg font-mono text-xs text-inkPrimary/90">Web Audio API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- INTERACTIVE 3D FOCUS ORBIT -->
     <section id="orbit" class="relative px-5 sm:px-8 lg:px-10 py-24 sm:py-32 max-w-[1280px] mx-auto">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         <div class="reveal-mask lg:col-span-5 flex flex-col gap-5">
-          <p class="font-mono text-xs tracking-[0.18em] text-accentIndigo mb-1">02 · Capabilities</p>
+          <p class="font-mono text-xs tracking-[0.18em] text-accentIndigo mb-1">03 · Capabilities</p>
           <h2 class="font-display font-bold text-[clamp(2rem,3.8vw,3.2rem)] leading-tight text-inkPrimary tracking-tight">
             Focus Orbit
           </h2>
@@ -958,7 +1160,7 @@
     <!-- ABOUT SECTION -->
     <section id="about" class="relative px-5 sm:px-8 lg:px-10 py-24 sm:py-32 max-w-[1160px] mx-auto">
       <div class="reveal-mask text-center max-w-4xl mx-auto">
-        <p class="font-mono text-xs tracking-[0.18em] text-accentCyan mb-5">03 · Profile</p>
+        <p class="font-mono text-xs tracking-[0.18em] text-accentCyan mb-5">04 · Profile</p>
         <h2 class="font-display font-bold text-[clamp(1.65rem,3.4vw,2.75rem)] leading-[1.24] text-inkPrimary tracking-tight" style="text-wrap: balance;">
           Gyandhan Kumar Chaurasiya — crafting interactive web experiences, visuals, and bold digital experiments.
         </h2>
@@ -998,7 +1200,7 @@
     <!-- OBSIDIAN GLASS CONTACT SECTION (REAL TALLY INTEGRATION) -->
     <section id="contact" class="relative px-5 sm:px-8 lg:px-10 pt-16 pb-28 max-w-[1160px] mx-auto">
       <div class="reveal-mask text-center mb-12">
-        <p class="font-mono text-xs tracking-[0.18em] text-accentCyan mb-4">04 · Contact</p>
+        <p class="font-mono text-xs tracking-[0.18em] text-accentCyan mb-4">05 · Contact</p>
         <h2 data-magnetic class="inline-block font-display font-extrabold text-[clamp(2.1rem,4.6vw,4rem)] leading-[1.06] text-inkPrimary tracking-tight" style="text-wrap: balance;">
           Let's Build Something Unreal.
         </h2>
@@ -1139,6 +1341,91 @@
     </div>
   </div>
 
+  <!-- ZIPPIXY INTERACTIVE CASE STUDY SLIDE-OVER DRAWER -->
+  <div id="case-study-drawer" class="drawer-backdrop fixed inset-0 z-[150] flex justify-end bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <aside class="drawer-panel w-full max-w-[560px] h-full flex flex-col">
+      <div class="flex items-center justify-between gap-4 px-6 py-5 border-b border-white/10 shrink-0">
+        <div class="flex items-center gap-2.5 font-mono text-xs text-accentCyan">
+          <span>Case Study</span>
+          <span class="text-inkMuted" aria-hidden="true">·</span>
+          <span class="text-inkMuted">2026</span>
+          <span class="text-inkMuted" aria-hidden="true">·</span>
+          <span class="text-inkMuted">Web Apps</span>
+        </div>
+        <button id="drawer-close-btn" type="button" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/12 text-inkMuted hover:text-inkPrimary hover:border-accentCyan/50 transition-colors" aria-label="Close case study drawer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto thin-scroll px-6 py-7 flex flex-col gap-7">
+        <div>
+          <h3 id="drawer-title" class="font-display font-extrabold text-3xl sm:text-4xl text-inkPrimary tracking-tight mb-3">Zippixy</h3>
+          <p class="text-[15px] leading-relaxed text-inkMuted">
+            A high-speed hyperlocal quick-commerce web application prototype engineered with fluid mobile-first UI, interactive live mapping, and real-time analytics.
+          </p>
+        </div>
+
+        <div id="drawer-visual" class="w-full aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-[#080b12]"></div>
+
+        <div class="flex flex-col gap-4">
+          <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.025]">
+            <h4 class="font-mono text-[11px] tracking-[0.14em] uppercase text-accentCyan mb-2">Problem / Concept</h4>
+            <p class="text-sm leading-relaxed text-inkPrimary/90">
+              Building a fast, mobile-first hyperlocal quick-commerce prototype.
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.025]">
+            <h4 class="font-mono text-[11px] tracking-[0.14em] uppercase text-accentIndigo mb-2">Architecture</h4>
+            <p class="text-sm leading-relaxed text-inkPrimary/90 mb-3.5">
+              HTML5, Tailwind CSS, Vanilla JavaScript, Supabase backend, Leaflet.js mapping, and Chart.js visuals.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="stack-chip px-2.5 py-1 rounded-md font-mono text-[11px] text-inkPrimary/90">HTML5</span>
+              <span class="stack-chip px-2.5 py-1 rounded-md font-mono text-[11px] text-inkPrimary/90">Tailwind CSS</span>
+              <span class="stack-chip px-2.5 py-1 rounded-md font-mono text-[11px] text-inkPrimary/90">Vanilla JavaScript</span>
+              <span class="stack-chip px-2.5 py-1 rounded-md font-mono text-[11px] text-inkPrimary/90">Supabase</span>
+              <span class="stack-chip px-2.5 py-1 rounded-md font-mono text-[11px] text-inkPrimary/90">Leaflet.js</span>
+              <span class="stack-chip px-2.5 py-1 rounded-md font-mono text-[11px] text-inkPrimary/90">Chart.js</span>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-white/10 bg-white/[0.025]">
+            <h4 class="font-mono text-[11px] tracking-[0.14em] uppercase text-accentCyan mb-2">Performance Focus</h4>
+            <p class="text-sm leading-relaxed text-inkPrimary/90">
+              Lightweight UI, responsive layout, clean navigation.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0 bg-[#070a12]/90">
+        <a id="drawer-live-cta" href="https://zippixy.vercel.app/" target="_blank" rel="noopener noreferrer" data-magnetic class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold whitespace-nowrap">
+          <span>Open Live Demo ↗</span>
+        </a>
+        <button id="drawer-close-footer" type="button" class="btn-secondary inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-medium whitespace-nowrap">
+          <span>Close</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- COMMAND PALETTE (Ctrl+K / ⌘K) -->
+  <div id="cmd-palette" class="overlay-panel fixed inset-0 z-[160] flex items-start justify-center pt-[14vh] px-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmd-shell w-full max-w-[540px] rounded-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
+        <i data-lucide="search" class="w-4 h-4 text-inkMuted shrink-0"></i>
+        <input id="cmd-input" type="text" autocomplete="off" spellcheck="false" placeholder="Jump to section, case study, or action..." class="w-full bg-transparent text-sm text-inkPrimary placeholder:text-inkMuted focus:outline-none" />
+        <button id="cmd-close-btn" type="button" class="font-mono text-[10px] px-2 py-1 rounded-md border border-white/12 text-inkMuted hover:text-inkPrimary shrink-0">ESC</button>
+      </div>
+      <ul id="cmd-list" role="listbox" class="max-h-[320px] overflow-y-auto thin-scroll p-2 flex flex-col gap-1"></ul>
+      <div class="px-4 py-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-inkMuted">
+        <span>↑↓ Navigate · ↵ Select</span>
+        <span>Quick Actions</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast-bar" role="status" aria-live="polite" class="glass-surface px-5 py-2.5 rounded-full text-xs font-medium text-inkPrimary whitespace-nowrap"></div>
 
@@ -1176,9 +1463,10 @@
         featured: true,
         kind: "Live Build",
         description: "A high-speed hyperlocal quick-commerce web application prototype engineered with fluid mobile-first UI, interactive live mapping, and real-time analytics.",
-        techTags: ["HTML5", "Tailwind CSS", "JavaScript", "Supabase", "Leaflet.js"],
+        techTags: ["HTML5", "Tailwind CSS", "JavaScript", "Supabase", "Leaflet.js", "Chart.js"],
         liveUrl: "https://zippixy.vercel.app/",
         allowIframePreview: true,
+        hasCaseStudy: true,
         visual: "zippixy"
       },
       {
@@ -1267,9 +1555,9 @@
         }
       }
 
-      /* ---------- Built-In Tactile UI Sound Engine (Web Audio API, OFF by default) ---------- */
+      /* ---------- Built-In Tactile UI Sound Engine (Web Audio API, ON by default) ---------- */
       const SoundEngine = {
-        enabled: false,
+        enabled: true,
         ctx: null,
         masterGain: null,
         unlocked: false,
@@ -1373,13 +1661,15 @@
         }
       };
 
-      // Unlock AudioContext cleanly on the user's first tap or keypress (stays muted until toggled ON)
+      // Unlock AudioContext cleanly on the user's very first pointer/touch/key interaction
       const unlockOnce = () => {
         SoundEngine.unlock();
         window.removeEventListener('pointerdown', unlockOnce);
+        window.removeEventListener('touchstart', unlockOnce);
         window.removeEventListener('keydown', unlockOnce);
       };
       window.addEventListener('pointerdown', unlockOnce, { passive: true, once: true });
+      window.addEventListener('touchstart', unlockOnce, { passive: true, once: true });
       window.addEventListener('keydown', unlockOnce, { passive: true, once: true });
 
       /* ---------- Custom Dark-Glass Project Preview Visuals ---------- */
@@ -1689,15 +1979,17 @@
             });
           }
 
-          card.addEventListener('click', () => {
+          const handleCardOpen = () => {
             SoundEngine.click();
-            openProjectModal(project);
-          });
+            if (project.hasCaseStudy) openCaseStudyDrawer(project);
+            else openProjectModal(project);
+          };
+
+          card.addEventListener('click', handleCardOpen);
           card.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
-              SoundEngine.click();
-              openProjectModal(project);
+              handleCardOpen();
             }
           });
 
@@ -2083,56 +2375,70 @@
         requestAnimationFrame(step);
       }
 
-      /* ---------- Hero Masked Entrance ---------- */
-      function manualSplitChars(el) {
+      /* ---------- Hero Masked Entrance (preserves 3 intact <span class="block"> lines) ---------- */
+      function splitHeroBlockChars(el) {
+        const blocks = Array.from(el.querySelectorAll('.block'));
+        const chars = [];
+        if (blocks.length > 0) {
+          blocks.forEach((blk) => {
+            const word = blk.textContent.trim();
+            blk.textContent = '';
+            const wordWrap = document.createElement('span');
+            wordWrap.className = 'inline-block whitespace-nowrap';
+            word.split('').forEach((ch) => {
+              const c = document.createElement('span');
+              c.className = 'hero-char';
+              c.textContent = ch;
+              wordWrap.appendChild(c);
+              chars.push(c);
+            });
+            blk.appendChild(wordWrap);
+          });
+          return chars;
+        }
         const text = el.textContent.trim();
         el.innerHTML = '';
-        const chars = [];
-        text.split(' ').forEach((word, wi, arr) => {
-          const wordSpan = document.createElement('span');
-          wordSpan.className = 'inline-block whitespace-nowrap';
+        text.split(/\s+/).forEach((word) => {
+          const blk = document.createElement('span');
+          blk.className = 'block';
+          const wordWrap = document.createElement('span');
+          wordWrap.className = 'inline-block whitespace-nowrap';
           word.split('').forEach((ch) => {
             const c = document.createElement('span');
             c.className = 'hero-char';
             c.textContent = ch;
-            wordSpan.appendChild(c);
+            wordWrap.appendChild(c);
             chars.push(c);
           });
-          el.appendChild(wordSpan);
-          if (wi < arr.length - 1) el.appendChild(document.createTextNode(' '));
+          blk.appendChild(wordWrap);
+          el.appendChild(blk);
         });
         return chars;
       }
 
       function playHeroReveal() {
+        const statusEl = document.getElementById('hero-status');
         const titleEl = document.getElementById('hero-title');
         const subtitle = document.getElementById('hero-subtitle');
         const actions = document.getElementById('hero-actions');
         if (!titleEl) return;
 
         if (prefersReducedMotion || !window.gsap) {
+          if (statusEl) statusEl.style.opacity = '1';
           subtitle.style.opacity = '1';
           actions.style.opacity = '1';
           return;
         }
 
-        let chars = [];
-        if (window.SplitText) {
-          try {
-            chars = new window.SplitText(titleEl, { type: 'words,chars', charsClass: 'hero-char' }).chars;
-          } catch {
-            chars = manualSplitChars(titleEl);
-          }
-        } else {
-          chars = manualSplitChars(titleEl);
-        }
+        const chars = splitHeroBlockChars(titleEl);
 
-        window.gsap.fromTo(subtitle, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+        if (statusEl) window.gsap.fromTo(statusEl, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' });
+        window.gsap.fromTo(subtitle, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.56, delay: 0.05, ease: 'power3.out' });
         window.gsap.fromTo(chars,
-          { opacity: 0, y: 28, rotateX: -55 },
-          { opacity: 1, y: 0, rotateX: 0, duration: 0.78, stagger: 0.016, ease: 'power4.out' }
+          { opacity: 0, y: 26, rotateX: -52 },
+          { opacity: 1, y: 0, rotateX: 0, duration: 0.72, stagger: 0.014, ease: 'power4.out' }
         );
-        window.gsap.fromTo(actions, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.65, delay: 0.28, ease: 'power3.out' });
+        window.gsap.fromTo(actions, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.62, delay: 0.24, ease: 'power3.out' });
       }
 
       /* ---------- Lenis + GSAP ScrollTrigger Sync ---------- */
@@ -2203,7 +2509,7 @@
 
         // Active navbar link tracking + optional quiet section pulse
         const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-        const sections = ['work', 'orbit', 'about', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
+        const sections = ['work', 'stack', 'orbit', 'about', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
         let lastSectionId = '';
         const obs = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
@@ -2274,8 +2580,8 @@
           ]);
 
           const scene = new THREE.Scene();
-          scene.background = new THREE.Color(0x050608);
-          scene.fog = new THREE.FogExp2(0x050608, 0.048);
+          scene.background = new THREE.Color(0x05070d);
+          scene.fog = new THREE.FogExp2(0x05070d, 0.032);
 
           const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
           camera.position.set(0, 0.1, cameraZoomIntro.z);
@@ -2287,7 +2593,7 @@
           });
           renderer.outputColorSpace = THREE.SRGBColorSpace;
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.1;
+          renderer.toneMappingExposure = 1.28;
           const getMaxDpr = () => (window.innerWidth < 768 ? 1.2 : 1.5);
           renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, getMaxDpr()));
           renderer.setSize(window.innerWidth, window.innerHeight);
@@ -2297,73 +2603,69 @@
           scene.environment = pmremGenerator.fromScene(new envMod.RoomEnvironment(), 0.04).texture;
           pmremGenerator.dispose();
 
-          // Restrained Dual Rim Lighting (Electric Cyan + Subtle Indigo)
-          scene.add(new THREE.HemisphereLight(0xcdd8f0, 0x07080d, 0.65));
+          // Exact Studio Rim Lighting Rig (Dark Sapphire / Titanium Glass)
+          const ambientLight = new THREE.AmbientLight(0xa5b4fc, 0.9);
+          scene.add(ambientLight);
 
-          const keyLight = new THREE.DirectionalLight(0xf5f7fa, 1.85);
-          keyLight.position.set(6, 7, 8);
+          const keyLight = new THREE.DirectionalLight(0x00E5FF, 2.6);
+          keyLight.position.set(4, 5, 6);
           scene.add(keyLight);
 
-          const cyanRim = new THREE.PointLight(0x00E5FF, 32, 28, 2);
-          cyanRim.position.set(-5.6, 2.6, 4.2);
-          scene.add(cyanRim);
+          const rimLight = new THREE.DirectionalLight(0x6366F1, 2.2);
+          rimLight.position.set(-5, -3, 4);
+          scene.add(rimLight);
 
-          const indigoRim = new THREE.PointLight(0x6366F1, 34, 28, 2);
-          indigoRim.position.set(5.8, -2.8, 3.6);
-          scene.add(indigoRim);
+          const fillLight = new THREE.PointLight(0xffffff, 1.2, 0, 0);
+          fillLight.position.set(0, 2, 5);
+          scene.add(fillLight);
 
-          // Composite Dark-Glass & Brushed-Metal Centerpiece pushed back in Z
+          // Composite Dark Sapphire / Titanium Glass Centerpiece centered behind hero text
           const sculpture = new THREE.Group();
-          sculpture.position.set(0, 0, -2.4);
+          sculpture.position.set(0, 0, -2.0);
           scene.add(sculpture);
 
           const knotGeo = new THREE.TorusKnotGeometry(
-            1.28, 0.3,
+            1.34, 0.34,
             isMobileScreen ? 56 : 136,
             isMobileScreen ? 10 : 22,
             2, 3
           );
           const knotMat = new THREE.MeshPhysicalMaterial({
-            color: 0x0d111a,
-            emissive: 0x001c24,
-            emissiveIntensity: 0.44,
-            roughness: 0.14,
-            metalness: 0.85,
-            envMapIntensity: 1.45,
+            color: 0x16243a,
+            metalness: 0.45,
+            roughness: 0.18,
             clearcoat: 1.0,
-            clearcoatRoughness: 0.08,
-            transmission: isSoftwareGl || isMobileScreen ? 0 : 0.28,
-            thickness: 1.2,
-            ior: 1.54,
-            transparent: true,
-            opacity: isSoftwareGl ? 0.88 : 0.93
+            clearcoatRoughness: 0.12,
+            emissive: 0x062033,
+            emissiveIntensity: 0.55,
+            envMapIntensity: 1.5
           });
           sculpture.add(new THREE.Mesh(knotGeo, knotMat));
 
           const coreMat = new THREE.MeshStandardMaterial({
-            color: 0x111521,
+            color: 0x1f3554,
             emissive: 0x00E5FF,
-            emissiveIntensity: 0.28,
-            roughness: 0.22,
-            metalness: 0.96,
-            envMapIntensity: 1.35,
+            emissiveIntensity: 0.48,
+            roughness: 0.2,
+            metalness: 0.72,
+            envMapIntensity: 1.4,
             flatShading: true
           });
-          const coreMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.62, 0), coreMat);
+          const coreMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.64, 0), coreMat);
           sculpture.add(coreMesh);
 
           const collarMat = new THREE.MeshStandardMaterial({
-            color: 0xc8d2e4,
-            roughness: 0.2,
-            metalness: 0.96,
-            envMapIntensity: 1.35
+            color: 0xdbe6f6,
+            roughness: 0.18,
+            metalness: 0.9,
+            envMapIntensity: 1.45
           });
-          const collarMesh = new THREE.Mesh(new THREE.TorusGeometry(2.02, 0.018, 10, isMobileScreen ? 44 : 96), collarMat);
+          const collarMesh = new THREE.Mesh(new THREE.TorusGeometry(2.08, 0.02, 10, isMobileScreen ? 44 : 96), collarMat);
           collarMesh.rotation.set(Math.PI * 0.35, 0.4, 0);
           sculpture.add(collarMesh);
 
-          const icoBase = new THREE.IcosahedronGeometry(2.65, 1);
-          const cageMat = new THREE.LineBasicMaterial({ color: 0x00E5FF, transparent: true, opacity: 0.17 });
+          const icoBase = new THREE.IcosahedronGeometry(2.7, 1);
+          const cageMat = new THREE.LineBasicMaterial({ color: 0x00E5FF, transparent: true, opacity: 0.24 });
           const cageMesh = new THREE.LineSegments(new THREE.EdgesGeometry(icoBase), cageMat);
           sculpture.add(cageMesh);
           icoBase.dispose();
@@ -2494,18 +2796,19 @@
             smoothPX = THREE.MathUtils.damp(smoothPX, targetPX, 4.0, dt);
             smoothPY = THREE.MathUtils.damp(smoothPY, targetPY, 4.0, dt);
 
-            const mix = (Math.sin(scrollProgress * Math.PI) * 0.85);
+            const mix = (Math.sin(scrollProgress * Math.PI) * 0.72);
             tmpC.copy(stopA).lerp(stopB, mix);
-            cyanRim.color.copy(tmpC);
+            keyLight.color.copy(tmpC);
             cageMat.color.copy(tmpC);
             coreMat.emissive.copy(tmpC);
             rings[0].material.color.copy(tmpC);
 
-            // Gentle dual-light breathing glow (Electric Cyan + Indigo in subtle opposition)
+            // Subtle studio dual-light breathing glow around exact baseline intensities
             if (!prefersReducedMotion) {
-              cyanRim.intensity = 32 + Math.sin(elapsed * 0.72) * 8;
-              indigoRim.intensity = 34 + Math.cos(elapsed * 0.61) * 8;
-              coreMat.emissiveIntensity = 0.28 + Math.sin(elapsed * 0.9) * 0.06;
+              keyLight.intensity = 2.6 + Math.sin(elapsed * 0.72) * 0.28;
+              rimLight.intensity = 2.2 + Math.cos(elapsed * 0.61) * 0.25;
+              knotMat.emissiveIntensity = 0.55 + Math.sin(elapsed * 0.8) * 0.08;
+              coreMat.emissiveIntensity = 0.48 + Math.sin(elapsed * 0.9) * 0.08;
             }
 
             const r = Math.round(tmpC.r * 255);
@@ -2520,17 +2823,17 @@
 
             // Calm, refined scroll-linked camera drift
             const isNarrow = window.innerWidth < 768;
-            const baseZ = preloaderFinished ? (isNarrow ? 9.8 : 8.4) : cameraZoomIntro.z;
-            const targetZ = baseZ + Math.sin(scrollProgress * Math.PI) * 1.45;
-            const targetX = Math.sin(scrollProgress * Math.PI * 2) * 0.92 + smoothPX * 0.44;
-            const targetY = -Math.sin(scrollProgress * Math.PI) * 0.26 - smoothPY * 0.28;
+            const baseZ = preloaderFinished ? (isNarrow ? 9.4 : 8.1) : cameraZoomIntro.z;
+            const targetZ = baseZ + Math.sin(scrollProgress * Math.PI) * 1.4;
+            const targetX = Math.sin(scrollProgress * Math.PI * 2) * 0.88 + smoothPX * 0.44;
+            const targetY = -Math.sin(scrollProgress * Math.PI) * 0.24 - smoothPY * 0.28;
 
             camera.position.x = THREE.MathUtils.damp(camera.position.x, targetX, 3.6, dt);
             camera.position.y = THREE.MathUtils.damp(camera.position.y, targetY, 3.6, dt);
             camera.position.z = THREE.MathUtils.damp(camera.position.z, targetZ, 3.2, dt);
-            camera.lookAt(0, 0, -2.4);
+            camera.lookAt(0, 0, -2.0);
 
-            const baseScale = isNarrow ? 0.68 : 0.94;
+            const baseScale = isNarrow ? 0.72 : 0.98;
             sculpture.scale.setScalar(THREE.MathUtils.damp(sculpture.scale.x, baseScale + Math.sin(scrollProgress * Math.PI) * 0.08, 3.2, dt));
             sculpture.rotation.y = elapsed * 0.12 + scrollProgress * Math.PI * 1.55 + smoothPX * 0.22;
             sculpture.rotation.x = Math.sin(elapsed * 0.18) * 0.1 + scrollProgress * 0.42 + smoothPY * 0.16;
@@ -2578,7 +2881,7 @@
         const finish = () => {
           if (preloaderFinished) return;
           preloaderFinished = true;
-          cameraZoomIntro.z = isMobileScreen ? 9.8 : 8.4;
+          cameraZoomIntro.z = isMobileScreen ? 9.4 : 8.1;
           if (loader) loader.classList.add('is-done');
           playHeroReveal();
           if (window.ScrollTrigger) setTimeout(() => window.ScrollTrigger.refresh(), 100);
@@ -2592,33 +2895,207 @@
         });
 
         const start = performance.now();
-        const duration = 980;
+        const duration = 600;
         function step(now) {
           if (preloaderFinished) return;
           const p = Math.min((now - start) / duration, 1);
           const eased = 1 - Math.pow(1 - p, 3);
           if (percentEl) percentEl.textContent = `${String(Math.round(eased * 100)).padStart(2, '0')}%`;
           if (barEl) barEl.style.transform = `scaleX(${eased.toFixed(3)})`;
-          cameraZoomIntro.z = 16.5 - eased * (isMobileScreen ? 6.7 : 8.1);
+          cameraZoomIntro.z = 16.5 - eased * (isMobileScreen ? 7.1 : 8.4);
           if (p < 1) requestAnimationFrame(step);
           else finish();
         }
         requestAnimationFrame(step);
       }
 
-      /* ---------- UI Events ---------- */
-      function bindUIEvents() {
+      /* ---------- Zippixy Case Study Slide-Over Drawer ---------- */
+      function openCaseStudyDrawer(project) {
+        const drawer = document.getElementById('case-study-drawer');
+        const visualBox = document.getElementById('drawer-visual');
+        const liveCta = document.getElementById('drawer-live-cta');
+        if (!drawer) return;
+        const p = project || PROJECTS_DATA[0];
+        if (visualBox) visualBox.innerHTML = buildVisualMarkup(p);
+        const safeLiveUrl = sanitizeUrl(p.liveUrl);
+        if (liveCta && safeLiveUrl) liveCta.href = safeLiveUrl;
+        closeCommandPalette(true);
+        drawer.classList.add('is-open');
+        if (lenisInstance) lenisInstance.stop();
+        document.body.style.overflow = 'hidden';
+        SoundEngine.chime();
+      }
+
+      function closeCaseStudyDrawer(silent = false) {
+        const drawer = document.getElementById('case-study-drawer');
+        if (!drawer || !drawer.classList.contains('is-open')) return;
+        drawer.classList.remove('is-open');
+        if (lenisInstance) lenisInstance.start();
+        document.body.style.overflow = '';
+        if (!silent) SoundEngine.click();
+      }
+
+      /* ---------- Sound Toggle Sync Helper ---------- */
+      function toggleSoundState() {
         const soundBtn = document.getElementById('sound-toggle');
         const soundLabel = document.getElementById('sound-label');
         const soundIcon = document.getElementById('sound-icon');
-        soundBtn?.addEventListener('click', () => {
-          SoundEngine.enabled = !SoundEngine.enabled;
-          soundBtn.setAttribute('aria-pressed', String(SoundEngine.enabled));
-          soundLabel.textContent = SoundEngine.enabled ? 'Sound On' : 'Sound Off';
-          soundIcon.setAttribute('data-lucide', SoundEngine.enabled ? 'volume-2' : 'volume-x');
-          refreshIcons();
-          if (SoundEngine.enabled) SoundEngine.confirm();
-          showToast(SoundEngine.enabled ? 'UI sound enabled' : 'UI sound muted');
+        SoundEngine.enabled = !SoundEngine.enabled;
+        if (soundBtn) soundBtn.setAttribute('aria-pressed', String(SoundEngine.enabled));
+        if (soundLabel) soundLabel.textContent = SoundEngine.enabled ? 'Sound On' : 'Sound Off';
+        if (soundIcon) soundIcon.setAttribute('data-lucide', SoundEngine.enabled ? 'volume-2' : 'volume-x');
+        refreshIcons();
+        if (SoundEngine.enabled) SoundEngine.confirm();
+        showToast(SoundEngine.enabled ? 'UI sound enabled' : 'UI sound muted');
+      }
+
+      /* ---------- Smooth Scroll Helper ---------- */
+      function scrollToSection(targetId) {
+        if (targetId === 'top') {
+          if (lenisInstance) lenisInstance.scrollTo(0);
+          else window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const node = document.getElementById(targetId);
+        if (node) {
+          if (lenisInstance) lenisInstance.scrollTo(node, { offset: -68 });
+          else node.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+
+      /* ---------- Command Palette (Ctrl+K / ⌘K) ---------- */
+      let cmdIndex = 0;
+      let cmdFiltered = [];
+
+      const CMD_ACTIONS = [
+        { id: 'zippixy', label: 'Zippixy Case Study', hint: 'Open drawer', icon: 'layers', run: () => openCaseStudyDrawer(PROJECTS_DATA[0]) },
+        { id: 'work', label: 'Selected Work', hint: 'Jump to section', icon: 'layout-grid', run: () => scrollToSection('work') },
+        { id: 'stack', label: 'Tech Stack', hint: 'Core toolkit', icon: 'cpu', run: () => scrollToSection('stack') },
+        { id: 'contact', label: 'Contact / Tally Form', hint: 'Send a message', icon: 'mail', run: () => scrollToSection('contact') },
+        { id: 'sound', label: 'Toggle Sound', hint: 'Mute / unmute UI', icon: 'volume-2', run: () => toggleSoundState() },
+        { id: 'top', label: 'Back to Top', hint: 'Scroll up', icon: 'arrow-up', run: () => scrollToSection('top') }
+      ];
+
+      function renderCommandList(query = '') {
+        const list = document.getElementById('cmd-list');
+        if (!list) return;
+        const q = query.trim().toLowerCase();
+        cmdFiltered = q
+          ? CMD_ACTIONS.filter(a => a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q))
+          : CMD_ACTIONS;
+        if (cmdIndex >= cmdFiltered.length) cmdIndex = 0;
+
+        if (cmdFiltered.length === 0) {
+          list.innerHTML = `<li class="px-4 py-6 text-center text-xs font-mono text-inkMuted">No matching command</li>`;
+          return;
+        }
+
+        list.innerHTML = cmdFiltered.map((item, idx) => `
+          <li>
+            <button type="button" data-cmd-idx="${idx}" role="option" aria-selected="${idx === cmdIndex}" class="cmd-item w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border border-transparent text-left text-sm text-inkMuted hover:text-inkPrimary transition-colors ${idx === cmdIndex ? 'is-active' : ''}">
+              <span class="flex items-center gap-3 min-w-0">
+                <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0 text-accentCyan"></i>
+                <span class="truncate font-medium">${escapeHtml(item.label)}</span>
+              </span>
+              <span class="font-mono text-[11px] text-inkMuted shrink-0">${escapeHtml(item.hint)}</span>
+            </button>
+          </li>
+        `).join('');
+
+        refreshIcons();
+        list.querySelectorAll('[data-cmd-idx]').forEach((btn) => {
+          btn.addEventListener('pointerenter', () => {
+            cmdIndex = Number(btn.dataset.cmdIdx);
+            list.querySelectorAll('.cmd-item').forEach((n, i) => {
+              n.classList.toggle('is-active', i === cmdIndex);
+              n.setAttribute('aria-selected', String(i === cmdIndex));
+            });
+            SoundEngine.hover();
+          });
+          btn.addEventListener('click', () => {
+            const picked = cmdFiltered[Number(btn.dataset.cmdIdx)];
+            if (picked) {
+              SoundEngine.click();
+              closeCommandPalette(true);
+              picked.run();
+            }
+          });
+        });
+      }
+
+      function openCommandPalette() {
+        const pal = document.getElementById('cmd-palette');
+        const input = document.getElementById('cmd-input');
+        if (!pal) return;
+        closeCaseStudyDrawer(true);
+        if (input) input.value = '';
+        cmdIndex = 0;
+        renderCommandList('');
+        pal.classList.add('is-open');
+        if (lenisInstance) lenisInstance.stop();
+        document.body.style.overflow = 'hidden';
+        SoundEngine.chime();
+        setTimeout(() => input?.focus(), 40);
+      }
+
+      function closeCommandPalette(silent = false) {
+        const pal = document.getElementById('cmd-palette');
+        if (!pal || !pal.classList.contains('is-open')) return;
+        pal.classList.remove('is-open');
+        if (lenisInstance) lenisInstance.start();
+        document.body.style.overflow = '';
+        if (!silent) SoundEngine.click();
+      }
+
+      /* ---------- UI Events ---------- */
+      function bindUIEvents() {
+        const soundBtn = document.getElementById('sound-toggle');
+        soundBtn?.addEventListener('click', toggleSoundState);
+
+        const shortcutLabel = document.getElementById('cmd-shortcut-label');
+        if (shortcutLabel && !/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent)) {
+          shortcutLabel.textContent = 'Ctrl+K';
+        }
+
+        document.getElementById('cmd-trigger')?.addEventListener('click', openCommandPalette);
+        document.getElementById('cmd-close-btn')?.addEventListener('click', () => closeCommandPalette());
+        document.getElementById('cmd-palette')?.addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) closeCommandPalette();
+        });
+
+        const cmdInput = document.getElementById('cmd-input');
+        cmdInput?.addEventListener('input', (e) => {
+          cmdIndex = 0;
+          renderCommandList(e.target.value);
+        });
+        cmdInput?.addEventListener('keydown', (e) => {
+          if (cmdFiltered.length === 0) return;
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            cmdIndex = (cmdIndex + 1) % cmdFiltered.length;
+            renderCommandList(cmdInput.value);
+            SoundEngine.hover();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            cmdIndex = (cmdIndex - 1 + cmdFiltered.length) % cmdFiltered.length;
+            renderCommandList(cmdInput.value);
+            SoundEngine.hover();
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            const picked = cmdFiltered[cmdIndex];
+            if (picked) {
+              SoundEngine.click();
+              closeCommandPalette(true);
+              picked.run();
+            }
+          }
+        });
+
+        document.getElementById('drawer-close-btn')?.addEventListener('click', () => closeCaseStudyDrawer());
+        document.getElementById('drawer-close-footer')?.addEventListener('click', () => closeCaseStudyDrawer());
+        document.getElementById('drawer-live-cta')?.addEventListener('click', () => SoundEngine.click());
+        document.getElementById('case-study-drawer')?.addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) closeCaseStudyDrawer();
         });
 
         const mobileBtn = document.getElementById('mobile-menu-btn');
@@ -2648,10 +3125,10 @@
           });
         });
 
-        // Subtle desktop hover ticks on primary CTAs, nav links, and pills
+        // Subtle desktop hover ticks on primary CTAs, nav links, pills & chips
         if (!isCoarsePointer && !prefersReducedMotion) {
           document.addEventListener('pointerover', (e) => {
-            const hit = e.target.closest('.btn-primary, .btn-secondary, .nav-link, .filter-btn, #sound-toggle');
+            const hit = e.target.closest('.btn-primary, .btn-secondary, .nav-link, .filter-btn, #sound-toggle, #cmd-trigger, .stack-chip');
             if (hit && !hit.contains(e.relatedTarget)) {
               SoundEngine.hover();
             }
@@ -2677,7 +3154,18 @@
         });
 
         window.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') closeProjectModal();
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            const pal = document.getElementById('cmd-palette');
+            if (pal && pal.classList.contains('is-open')) closeCommandPalette();
+            else openCommandPalette();
+            return;
+          }
+          if (e.key === 'Escape') {
+            closeCommandPalette();
+            closeCaseStudyDrawer();
+            closeProjectModal();
+          }
         });
       }
 
